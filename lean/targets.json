@@ -9,5 +9,34 @@
   "harness_revision": "3c7feca4c5b3db77c2eb837228d8c3240ce17095",
   "repository": "lean4human/L4H-20261209-153839-B406-SobolewskiUlasHankelZeroInfinitude",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "For a nonnegative integer $u=\\sum_{j\\ge 0}\\varepsilon_j 2^j$ with binary digits $\\varepsilon_j$, define\n$$\nS(u,t)=\\sum_{j\\ge 0}\\varepsilon_j t^j,\\qquad\nH(n,t)=\\det\\bigl[S(i+j,t)\\bigr]_{0\\le i,j<n}.\n$$\nFor every fixed $t_0\\in\\mathbb{C}$, if $H(n,t_0)=0$ for some integer $n\\ge 2$, are there infinitely many integers $n\\ge 2$ with $H(n,t_0)=0$?",
+          "title": "Sobolewski–Ulas question on infinitely many vanishing Hankel determinants of weighted binary digit sums",
+          "value": "An affirmative answer would rule out finite nonempty sets of singular matrix sizes at a fixed weight parameter. It would also establish the premise of the paper’s question (3) about the growth of the counting function."
+        },
+        "zh": {
+          "statement": "对非负整数 $u=\\sum_{j\\ge 0}\\varepsilon_j 2^j$，其中 $\\varepsilon_j$ 为二进制数位，定义\n$$\nS(u,t)=\\sum_{j\\ge 0}\\varepsilon_j t^j,\\qquad\nH(n,t)=\\det\\bigl[S(i+j,t)\\bigr]_{0\\le i,j<n}.\n$$\n对任意固定的 $t_0\\in\\mathbb{C}$，若存在整数 $n\\ge 2$ 使 $H(n,t_0)=0$，是否存在无穷多个整数 $n\\ge 2$ 使 $H(n,t_0)=0$？",
+          "title": "Sobolewski–Ulas 关于加权二进制数位和 Hankel 行列式在无穷多个阶数上消失的问题",
+          "value": "肯定答案将排除固定权重参数下仅有有限个且至少有一个奇异矩阵阶数的情形，也将确立原文第 (3) 问关于消失阶数计数函数增长阶的前提。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Bartosz Sobolewski",
+          "Maciej Ulas"
+        ],
+        "locator": "§5, p. 26, question (2) in the list following “One may ask the following natural questions.” “If H(n, t₀) = 0 for some n ≥ 2 and t₀ ∈ C, do there exist infinitely many such n?”",
+        "path": "README.md",
+        "prior_credit": "Sobolewski and Ulas record on p. 26 that H(n,0) and H(n,2) vanish for all n ≥ 3. For a root of unity ζ of order d ≥ 2, Theorem 5.4 gives H(2ˡ,2ζ)=0 for every l ≥ d+1. Theorem 5.11 and Corollary 5.12 give an infinite family when t₀ ≠ 0, t₀/2 is not a root of unity, and H(p,t₀)=0 for some odd p ≥ 3. The remaining case is t₀ ≠ 0 with t₀/2 not a root of unity and a nonempty set of vanishing sizes containing only even integers.",
+        "revision": "9ab5c342a7b4b7a3eccc6e53e14540856ecc4cc8",
+        "sha256": "43884aac791fea81537136aee097fcbdf50ce28e67443f9808597add3b92a350"
+      },
+      "state": "preparing",
+      "target_digest": "0a1a69e1194f42b3e07b26ce5164e1fa57dc3ae4aa0930ea56bd9d00ba053f50"
+    }
+  }
 }
