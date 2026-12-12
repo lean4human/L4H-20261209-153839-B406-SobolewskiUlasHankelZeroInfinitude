@@ -1,0 +1,61 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "The zero input contributes zero. The least significant digit, when present, has index zero and receives weight one, including at parameter zero.",
+      "clause": "binary-digit-sum",
+      "conclusion": "Summing the weighted list computes the polynomially weighted digit sum of Section One, subsection One, with trailing zero digits omitted.",
+      "definitions": "Nat.digits in base two lists the binary digits starting with the least significant. The indexed map casts each digit to a complex number and multiplies it by the corresponding power of the parameter.",
+      "dependencies": "The definition uses Mathlib natural-number digits, indexed list mapping and complex arithmetic. It has no dependence on a vanishing theorem.",
+      "hypotheses": "Every input to the digit sum is a nonnegative integer, so it has a finite binary expansion. The complex parameter is unrestricted.",
+      "nonvacuity": "Input one gives the constant digit sum one. Input two gives the parameter itself, showing that the exponent uses the digit position.",
+      "quantifiers": "The digit-sum definition takes any natural input and any complex weight parameter. The digit index is the natural position in the binary expansion.",
+      "scope_and_credit": "The authors introduce polynomial weights in Section One, subsection One, on page three. This source clause supplies the sequence used in their later question.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Orders zero and one do not enter the main implication. At order two the off-diagonal entries are one and the upper-left entry is zero, yielding determinant minus one.",
+      "clause": "hankel-determinant",
+      "conclusion": "The determinant of this matrix is precisely the function whose zeros appear in the question, following the scalar definition on page three.",
+      "definitions": "Each entry is the polynomially weighted digit sum of the ordinary sum of the row and column indices. Matrix determinant produces the complex scalar in the manuscript.",
+      "dependencies": "The construction depends on the preceding digit-sum definition and Mathlib finite square matrices and determinant over the complex numbers.",
+      "hypotheses": "The parameter is common to all entries. Every index sum is a valid nonnegative input to the binary digit sum.",
+      "nonvacuity": "The determinant can vanish at admissible sizes. In Section Five the authors record vanishing at parameters zero and two for every order from three onward.",
+      "quantifiers": "The matrix is square of natural order. Its row and column independently range from zero through one less than that order.",
+      "scope_and_credit": "The audited determinant uses the polynomially weighted specialization on page three and preserves the indices and specialization used in the authors’ second question on page twenty-six.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The size cutoff excludes the order-one determinant, which vanishes because the digit sum of zero is zero. Order two remains in the quantified range.",
+      "clause": "fixed-parameter-and-initial-zero",
+      "conclusion": "The existential assertion is the premise of the implication. The outer parameter binder is in scope for both the premise and the conclusion.",
+      "definitions": "The determinant in the antecedent is the complex Hankel determinant at this same parameter, built from the weighted binary sequence.",
+      "dependencies": "The existential premise uses the audited Hankel determinant and natural-number order. No hypothesis from the restricted propagation theorem is added.",
+      "hypotheses": "The witness is required to have order at least two and vanishing determinant. The source places no parity or root-of-unity condition on this witness or parameter.",
+      "nonvacuity": "The source explicitly gives admissible zero witnesses of order three and larger at complex parameters zero and two.",
+      "quantifiers": "The parameter is universally quantified outside the implication. For each such parameter the antecedent asks for one natural order with zero determinant.",
+      "scope_and_credit": "Sobolewski and Ulas state this premise in the second question on page twenty-six. The earlier Allouche and Shallit problem asks for a closed form for the ordinary digit-sum determinants.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Small bounds still require an order of at least two. Arbitrarily large bounds prevent a finite collection of witnesses from satisfying the conclusion.",
+      "clause": "unbounded-vanishing-sizes",
+      "conclusion": "A bounded set of natural orders is finite, and a finite set of natural orders is bounded. Consequently the Lean conclusion expresses infinitely many distinct orders.",
+      "definitions": "The conclusion uses the same determinant and the same definition of a vanishing order as the seed. Requiring arbitrarily large orders expresses unboundedness of their set.",
+      "dependencies": "The equivalence with infinitude uses the natural order of matrix sizes. No theorem about propagation at odd sizes is used to state the proposition.",
+      "hypotheses": "Every witness lies at order at least two and vanishes at the fixed parameter. The natural bound is arbitrary and places no extra hypothesis on the premise.",
+      "nonvacuity": "A single seed can satisfy bounds only up to its own order. The special parameters zero and two give examples of genuinely unbounded families in the source.",
+      "quantifiers": "For each natural bound the conclusion supplies a natural order at least that bound. The outer complex parameter is shared with the antecedent.",
+      "scope_and_credit": "This is the conclusion of the second question in Section Five. The third question asks for a counting rate conditional on infinitude, and the propagation results cover a restricted parameter and seed class.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "b998d928f31373749b351c1dbe85184f214551c04ecdda7f4702135c5ea5da80",
+  "repository": "lean4human/L4H-20261209-153839-B406-SobolewskiUlasHankelZeroInfinitude",
+  "reviewer_operation": "site-review-hehLjCQN_xsN00zUBw9fvekmTdZYZuc1psTzvIXAKgI",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The frozen statement includes the base-two expansion, polynomial weights, Hankel indexing, complex determinant, fixed parameter, existential seed of order at least two and infinitely many vanishing orders at that same parameter. The four anchors trace these obligations to the frozen Lean definitions and implication. For natural orders the universal bound formulation gives exactly the source’s infinitude. Section Five asks this as its second question, and the recorded restricted results preserve the open scope of the full question.",
+  "source_digest": "43884aac791fea81537136aee097fcbdf50ce28e67443f9808597add3b92a350",
+  "target_id": "proposition"
+}

@@ -24,6 +24,30 @@
           "value": "肯定答案将排除固定权重参数下仅有有限个且至少有一个奇异矩阵阶数的情形，也将确立原文第 (3) 问关于消失阶数计数函数增长阶的前提。"
         }
       },
+      "review": {
+        "boundary_cases": "The digit sum of zero is zero and the weight of the least significant digit is one. The question excludes matrix orders zero and one and includes order two.",
+        "correspondence": {
+          "conclusion": "For the same parameter there are vanishing natural orders of at least two arbitrarily far along the natural numbers, which is equivalent to the infinitude asked for.",
+          "correspondence": "The source polynomial is evaluated by the indexed digit sum over the complex numbers. Its determinant has the same finite index range, and the formal implication retains the seed and all qualifying conclusion witnesses.",
+          "definitions": "Section One, subsection One, uses each power of the parameter as the weight at the corresponding binary digit position. It takes the determinant of the square matrix whose entries are digit sums of the row and column index sums.",
+          "hypotheses": "The complex parameter is arbitrary and the seed order is a natural number of at least two. The determinant at that order and parameter is zero.",
+          "reviewer": "site-review-hehLjCQN_xsN00zUBw9fvekmTdZYZuc1psTzvIXAKgI",
+          "scope": "The target is the authors’ second question in Section Five. The adjacent root-classification and counting-rate questions and the earlier closed-form question have their own objectives.",
+          "source_statement": "The second question in Section Five on page twenty-six asks whether one vanishing order of at least two at a fixed complex parameter entails infinitely many such orders."
+        },
+        "dependencies": "The target uses Mathlib digits, complex arithmetic and matrix determinant. The equivalence between unboundedness and infinitude uses the natural number order.",
+        "domains": "Digit inputs and matrix orders are natural numbers. Matrix entries, determinants and the outer parameter are complex numbers. The bound ranges over all natural numbers.",
+        "evidence": {
+          "audit_sha256": "ed4f160f44f58dd4b45a2b0c0b0d54382a64f62f445dee034721927508dc323b",
+          "owner_pull_request": 1,
+          "proposal_sha256": "b998d928f31373749b351c1dbe85184f214551c04ecdda7f4702135c5ea5da80"
+        },
+        "nonvacuity": "The paper records zeros at parameters zero and two for every order starting at three. A nonempty finite set of admissible zeros would violate the conclusion at that parameter.",
+        "preparer": "site-publication-9ab5c342a7b4b7a3eccc6e53e14540856ecc4cc8",
+        "reviewer": "site-review-hehLjCQN_xsN00zUBw9fvekmTdZYZuc1psTzvIXAKgI",
+        "source_sha256": "43884aac791fea81537136aee097fcbdf50ce28e67443f9808597add3b92a350",
+        "target_digest": "0a1a69e1194f42b3e07b26ce5164e1fa57dc3ae4aa0930ea56bd9d00ba053f50"
+      },
       "source": {
         "authors": [
           "Bartosz Sobolewski",
@@ -35,7 +59,7 @@
         "revision": "9ab5c342a7b4b7a3eccc6e53e14540856ecc4cc8",
         "sha256": "43884aac791fea81537136aee097fcbdf50ce28e67443f9808597add3b92a350"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "0a1a69e1194f42b3e07b26ce5164e1fa57dc3ae4aa0930ea56bd9d00ba053f50"
     }
   }
