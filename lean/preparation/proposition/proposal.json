@@ -1,0 +1,94 @@
+{
+  "clauses": [
+    {
+      "excerpt": "For a nonnegative integer $u=\\sum_{j\\ge 0}\\varepsilon_j 2^j$ with binary digits $\\varepsilon_j$, define\n$$\nS(u,t)=\\sum_{j\\ge 0}\\varepsilon_j t^j,\\qquad\nH(n,t)=\\det\\bigl[S(i+j,t)\\bigr]_{0\\le i,j<n}.\n$$",
+      "id": "binary-digit-sum",
+      "lean_fragment": "noncomputable def SobolewskiUlasHankelZeroInfinitude.digitSum (u : ℕ) (t : ℂ) : ℂ :=\n  ((Nat.digits 2 u).mapIdx fun j d => (d : ℂ) * t ^ j).sum",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "$$\nS(u,t)=\\sum_{j\\ge 0}\\varepsilon_j t^j,\\qquad\nH(n,t)=\\det\\bigl[S(i+j,t)\\bigr]_{0\\le i,j<n}.\n$$",
+      "id": "hankel-determinant",
+      "lean_fragment": "noncomputable def SobolewskiUlasHankelZeroInfinitude.hankel (n : ℕ) (t : ℂ) : ℂ :=\n  (Matrix.of fun i j : Fin n =>\n    SobolewskiUlasHankelZeroInfinitude.digitSum ((i : ℕ) + (j : ℕ)) t).det",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For every fixed $t_0\\in\\mathbb{C}$, if $H(n,t_0)=0$ for some integer $n\\ge 2$,",
+      "id": "fixed-parameter-and-initial-zero",
+      "lean_fragment": "∀ t₀ : ℂ,\n    (∃ n : ℕ, 2 ≤ n ∧ SobolewskiUlasHankelZeroInfinitude.hankel n t₀ = 0) →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "are there infinitely many integers $n\\ge 2$ with $H(n,t_0)=0$?",
+      "id": "unbounded-vanishing-sizes",
+      "lean_fragment": "∀ B : ℕ, ∃ n : ℕ,\n      2 ≤ n ∧ B ≤ n ∧ SobolewskiUlasHankelZeroInfinitude.hankel n t₀ = 0",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-9ab5c342a7b4b7a3eccc6e53e14540856ecc4cc8",
+  "reading": {
+    "en": {
+      "contribution": "The formal statement defines the weighted binary digit sum and its complex Hankel determinant. It makes the source’s infinitude question explicit through witnesses beyond every natural bound.",
+      "credit": "Bartosz Sobolewski and Maciej Ulas posed this question. They prove repeated vanishing at zero and at doubled roots of unity, and give a propagation result for other parameters when an odd vanishing order is available.",
+      "motivation": "Fixing the weight parameter turns the question about roots into a question about the set of orders at which the Hankel matrix is singular. An affirmative answer would ensure infinitely many singular orders whenever one order of at least two is known.",
+      "statement": "For a nonnegative integer $u=\\sum_{j\\ge 0}\\varepsilon_j 2^j$ with binary digits $\\varepsilon_j$, define\n$$\nS(u,t)=\\sum_{j\\ge 0}\\varepsilon_j t^j,\\qquad\nH(n,t)=\\det\\bigl[S(i+j,t)\\bigr]_{0\\le i,j<n}.\n$$\nFor every fixed $t_0\\in\\mathbb{C}$, if $H(n,t_0)=0$ for some integer $n\\ge 2$, are there infinitely many integers $n\\ge 2$ with $H(n,t_0)=0$?",
+      "title": "Sobolewski–Ulas question on infinitely many vanishing Hankel determinants of weighted binary digit sums"
+    },
+    "zh": {
+      "contribution": "形式化陈述定义了加权二进制数位和及其在复数域上的 Hankel 行列式，并通过对每个自然数下界都能取到至少同样大的消失阶数来表达原问的无限性。",
+      "credit": "Bartosz Sobolewski 与 Maciej Ulas 提出了该问题。他们证明了参数取零或单位根的两倍时会在无穷多个阶数上消失，并在其余参数已有奇数消失阶数时给出传播结果。",
+      "motivation": "固定权重参数后，可以考察 Hankel 矩阵在哪些阶数上是奇异的。只要已知有一个至少为二的奇异阶数，肯定答案就能保证还有无穷多个这样的阶数。",
+      "statement": "对非负整数 $u=\\sum_{j\\ge 0}\\varepsilon_j 2^j$，其中 $\\varepsilon_j$ 为二进制数位，定义\n$$\nS(u,t)=\\sum_{j\\ge 0}\\varepsilon_j t^j,\\qquad\nH(n,t)=\\det\\bigl[S(i+j,t)\\bigr]_{0\\le i,j<n}.\n$$\n对任意固定的 $t_0\\in\\mathbb{C}$，若存在整数 $n\\ge 2$ 使 $H(n,t_0)=0$，是否存在无穷多个整数 $n\\ge 2$ 使 $H(n,t_0)=0$？",
+      "title": "Sobolewski–Ulas 关于加权二进制数位和 Hankel 行列式在无穷多个阶数上消失的问题"
+    }
+  },
+  "repository": "lean4human/L4H-20261209-153839-B406-SobolewskiUlasHankelZeroInfinitude",
+  "review_scope": {
+    "boundary_cases": "The digit sum of zero is zero and the weight of the least significant digit is one. The question excludes matrix orders zero and one and includes order two.",
+    "correspondence": {
+      "conclusion": "For the same parameter there are vanishing natural orders of at least two arbitrarily far along the natural numbers, which is equivalent to the infinitude asked for.",
+      "correspondence": "The source polynomial is evaluated by the indexed digit sum over the complex numbers. Its determinant has the same finite index range, and the formal implication retains the seed and all qualifying conclusion witnesses.",
+      "definitions": "Section One, subsection One, uses each power of the parameter as the weight at the corresponding binary digit position. It takes the determinant of the square matrix whose entries are digit sums of the row and column index sums.",
+      "hypotheses": "The complex parameter is arbitrary and the seed order is a natural number of at least two. The determinant at that order and parameter is zero.",
+      "reviewer": "site-review-hehLjCQN_xsN00zUBw9fvekmTdZYZuc1psTzvIXAKgI",
+      "scope": "The target is the authors’ second question in Section Five. The adjacent root-classification and counting-rate questions and the earlier closed-form question have their own objectives.",
+      "source_statement": "The second question in Section Five on page twenty-six asks whether one vanishing order of at least two at a fixed complex parameter entails infinitely many such orders."
+    },
+    "dependencies": "The target uses Mathlib digits, complex arithmetic and matrix determinant. The equivalence between unboundedness and infinitude uses the natural number order.",
+    "domains": "Digit inputs and matrix orders are natural numbers. Matrix entries, determinants and the outer parameter are complex numbers. The bound ranges over all natural numbers.",
+    "nonvacuity": "The paper records zeros at parameters zero and two for every order starting at three. A nonempty finite set of admissible zeros would violate the conclusion at that parameter.",
+    "preparer": "site-publication-9ab5c342a7b4b7a3eccc6e53e14540856ecc4cc8",
+    "reviewer": "site-review-hehLjCQN_xsN00zUBw9fvekmTdZYZuc1psTzvIXAKgI",
+    "source_sha256": "43884aac791fea81537136aee097fcbdf50ce28e67443f9808597add3b92a350",
+    "target_digest": "0a1a69e1194f42b3e07b26ce5164e1fa57dc3ae4aa0930ea56bd9d00ba053f50"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Bartosz Sobolewski",
+      "Maciej Ulas"
+    ],
+    "locator": "§5, p. 26, question (2) in the list following “One may ask the following natural questions.” “If H(n, t₀) = 0 for some n ≥ 2 and t₀ ∈ C, do there exist infinitely many such n?”",
+    "path": "README.md",
+    "prior_credit": "Sobolewski and Ulas record on p. 26 that H(n,0) and H(n,2) vanish for all n ≥ 3. For a root of unity ζ of order d ≥ 2, Theorem 5.4 gives H(2ˡ,2ζ)=0 for every l ≥ d+1. Theorem 5.11 and Corollary 5.12 give an infinite family when t₀ ≠ 0, t₀/2 is not a root of unity, and H(p,t₀)=0 for some odd p ≥ 3. The remaining case is t₀ ≠ 0 with t₀/2 not a root of unity and a nonempty set of vanishing sizes containing only even integers.",
+    "revision": "9ab5c342a7b4b7a3eccc6e53e14540856ecc4cc8",
+    "sha256": "43884aac791fea81537136aee097fcbdf50ce28e67443f9808597add3b92a350"
+  },
+  "source_digest": "43884aac791fea81537136aee097fcbdf50ce28e67443f9808597add3b92a350",
+  "sources": {
+    "README.md": {
+      "sha256": "43884aac791fea81537136aee097fcbdf50ce28e67443f9808597add3b92a350"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib.Data.Complex.Basic\nimport Mathlib.Data.Nat.Digits.Defs\nimport Mathlib.LinearAlgebra.Matrix.Determinant.Basic\n\n/-- The binary digits of u are weighted by powers of t, starting at the least significant digit. -/\nnoncomputable def SobolewskiUlasHankelZeroInfinitude.digitSum (u : ℕ) (t : ℂ) : ℂ :=\n  ((Nat.digits 2 u).mapIdx fun j d => (d : ℂ) * t ^ j).sum\n\n/-- The determinant of the Hankel matrix with entries given by the weighted digit sums. -/\nnoncomputable def SobolewskiUlasHankelZeroInfinitude.hankel (n : ℕ) (t : ℂ) : ℂ :=\n  (Matrix.of fun i j : Fin n =>\n    SobolewskiUlasHankelZeroInfinitude.digitSum ((i : ℕ) + (j : ℕ)) t).det\n\n/-- Section 5, question (2). A zero at a size at least two implies zeros at arbitrarily large sizes. -/\ndef wishpool_target_prop : Prop :=\n  ∀ t₀ : ℂ,\n    (∃ n : ℕ, 2 ≤ n ∧ SobolewskiUlasHankelZeroInfinitude.hankel n t₀ = 0) →\n    ∀ B : ℕ, ∃ n : ℕ,\n      2 ≤ n ∧ B ≤ n ∧ SobolewskiUlasHankelZeroInfinitude.hankel n t₀ = 0\n",
+    "state": "preparing",
+    "target_digest": "0a1a69e1194f42b3e07b26ce5164e1fa57dc3ae4aa0930ea56bd9d00ba053f50"
+  },
+  "target_id": "proposition"
+}
